@@ -2,7 +2,11 @@ QWEN4B = qwen3-4b-instruct
 RUADAPT = ruadapt-qwen3-4b
 QWEN35 = qwen35moe35b
 QWEN235B = Qwen3-235B-A22B-Instruct-2507
-MODELS = $(QWEN4B) $(RUADAPT) $(QWEN35) $(QWEN235B)
+QWEN36 = qwen36_27b
+QWEN38 = qwen38_27b
+QWEN36FLASH = qwen36_27b_flash
+
+MODELS = $(QWEN4B) $(RUADAPT) $(QWEN35) $(QWEN235B) $(QWEN36) $(QWEN38) $(QWEN36FLASH)
 
 TEST_CATEGORIES = non_live,live,multi_turn
 

@@ -9,11 +9,11 @@ MODELS = $(QWEN4B) $(RUADAPT) $(QWEN35) $(QWEN235B)
 prepare:
 ifndef BASE_URL
 	@echo "Please export BASE_URL first"
-	return 1
+	false
 endif
 ifdef BASE_URL
 	@echo "Preparing tau repository..."
-	-git clone https://github.com/sierra-research/tau2-bench
+	git submodule update --init tau2-bench
 	cd tau2-bench && uv sync
 	cp .env.example tau2-bench/.env
 	@echo "Configuring models..."

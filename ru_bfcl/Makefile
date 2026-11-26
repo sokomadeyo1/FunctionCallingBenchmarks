@@ -37,7 +37,7 @@ endif
 $(MODELS):
 	export BFCL_PROJECT_ROOT=$$(pwd) \
 		&& . .venv/bin/activate  \
-		&& bfcl generate --model $@ --test-category $(TEST_CATEGORIES)
+		&& bfcl generate --model $@ --test-category $(TEST_CATEGORIES) --num-threads 10
 	export BFCL_PROJECT_ROOT=$$(pwd) \
 		&& . .venv/bin/activate  \
 		&& bfcl evaluate --model $@

@@ -27,13 +27,12 @@ ifdef BASE_URL
 endif
 
 $(MODELS):
-	for domain in airline retail telecom banking_knowledge ; do \
-		cd tau2-bench && . .venv/bin/activate					\
-		&& tau2 run --agent-llm msu/$@							\
-			--user-llm msu/$(QWEN36)							\
-			--domain $$domain									\
-			--max-retries 0										\
-			--max-concurrency 10 ;								\
+	cd tau2-bench && . .venv/bin/activate							\
+	&& for domain in airline retail telecom banking_knowledge ; do	\
+		tau2 run --agent-llm msu/$@									\
+			--user-llm msu/$(QWEN36)								\
+			--domain $$domain										\
+			--max-concurrency 10 ;									\
 	done
 
 eval_all: $(MODELS)
